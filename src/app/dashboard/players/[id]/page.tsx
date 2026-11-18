@@ -103,7 +103,6 @@ export default function PlayerTrackerPage() {
     return g >= 80 && g < 85;
   }).length;
 
-
   const getTierBadgeStyle = (score: number) => {
     if (score >= 90) return 'bg-amber-500/20 text-amber-300 border-amber-400/40';
     if (score >= 85) return 'bg-indigo-500/20 text-indigo-300 border-indigo-400/40';

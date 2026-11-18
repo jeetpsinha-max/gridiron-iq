@@ -11,7 +11,6 @@ import { Shield, Target, Zap, Clock, Activity, Gauge } from 'lucide-react';
 
 interface BroadcastHudProps {
   play: PlayAnalysisData;
-  playbackTimeSec: number;
   homeTeam?: string;
   awayTeam?: string;
   homeScore?: number;

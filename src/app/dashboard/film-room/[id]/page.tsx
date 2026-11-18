@@ -285,9 +285,6 @@ function PlayerTrackingOverlay({
 interface BroadcastHighlightCanvasProps {
   activePlay: PlayAnalysis;
   currentTime: number;
-  isPlaying: boolean;
-  gameDuration: number;
-  highlightMode: boolean;
 }
 
 function BroadcastHighlightCanvas({
@@ -662,7 +659,7 @@ function VideoPlayer({
   const [showBall, setShowBall] = useState(true);
   const [showVectors, setShowVectors] = useState(true);
   const [showCoverage, setShowCoverage] = useState(true);
-  const [showLabels] = useState(true);
+  const showLabels = true;
   const [loopPlay, setLoopPlay] = useState(true);
   const [autoAdvance, setAutoAdvance] = useState(false);
 
@@ -847,13 +844,9 @@ function VideoPlayer({
                   <BroadcastHighlightCanvas
                     activePlay={activePlay}
                     currentTime={currentTime}
-                    isPlaying={isPlaying}
-                    gameDuration={gameDuration}
-                    highlightMode={highlightReelMode}
                   />
                   <BroadcastHud
                     play={activePlay as any}
-                    playbackTimeSec={currentTime}
                     homeTeam="PEDDIE"
                     awayTeam={activeGame?.opponent?.toUpperCase() || 'OPPONENT'}
                     homeScore={activeGame?.homeScore ?? 28}
@@ -1288,8 +1281,6 @@ function PlayByPlayList() {
   const plays = useMemo(() => activeGame?.plays ?? [], [activeGame]);
 
   const [highlightFilter, setHighlightFilter] = useState<'ALL' | 'HIGHLIGHTS' | 'TOUCHDOWNS' | 'EXPLOSIVE' | 'SACKS' | 'TURNOVERS' | 'FOURTH_DOWN'>('ALL');
-  const [unitFilter] = useState<'ALL' | 'OFFENSE' | 'DEFENSE'>('ALL');
-  const [quarterFilter] = useState<'ALL' | 1 | 2 | 3 | 4>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -1310,8 +1301,6 @@ function PlayByPlayList() {
         if (p.down !== 4) return false;
       }
 
-      if (unitFilter !== 'ALL' && p.unit && p.unit !== unitFilter) return false;
-      if (quarterFilter !== 'ALL' && p.quarter !== quarterFilter) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         return (
@@ -1323,7 +1312,7 @@ function PlayByPlayList() {
       }
       return true;
     });
-  }, [plays, highlightFilter, unitFilter, quarterFilter, searchQuery]);
+  }, [plays, highlightFilter, searchQuery]);
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-slate-950 border border-white/10 rounded-lg">

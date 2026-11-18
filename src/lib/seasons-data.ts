@@ -102,7 +102,6 @@ function buildSpatialTracking({
   rbName?: string;
   targetJersey?: number;
   targetName?: string;
-  playConcept?: string;
 }): PlayTrackingData {
   const offense: TrackedPlayer[] = [
     {
