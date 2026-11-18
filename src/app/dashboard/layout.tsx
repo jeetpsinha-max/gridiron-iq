@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Shield, Film, BarChart3, ListChecks, FileText,
-  Bell, ChevronDown, Home, Settings, Menu, X,
-  User, Users, MessageSquare, Zap, Swords,
-  Calendar, Sparkles, History, Layers, Crosshair, Target
+  Bell, ChevronDown, Home, Menu, X,
+  User, Users, Zap, Swords,
+  Calendar, Sparkles, History, Layers, Crosshair
 } from 'lucide-react';
 import { usePeddieSACStore } from '@/lib/store';
 import { SeasonProvider, useSeason } from '@/context/SeasonContext';
@@ -90,7 +90,7 @@ function NotificationBell() {
 function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { activeGame, setActiveGame } = usePeddieSACStore();
+  const { setActiveGame } = usePeddieSACStore();
   const { currentSeason, setSeason, availableSeasons, seasonMetadata, games, kpis } = useSeason();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [seasonDropdownOpen, setSeasonDropdownOpen] = useState(false);

@@ -14,8 +14,6 @@ export async function POST(request: NextRequest) {
       gameId = 'peddie-blair-2025',
       defensiveFront = '4-3 Over',
       coverageScheme = 'Cover 3 Sky',
-      downDistance = '3rd & 4',
-      fieldPosition = 'Opponent 35 (Red Zone Fringe)',
       targetPersonnel = '11',
     } = body;
 

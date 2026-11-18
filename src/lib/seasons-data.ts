@@ -93,7 +93,6 @@ function buildSpatialTracking({
   rbName = 'Jeremiah Davis',
   targetJersey = 5,
   targetName = 'Lorenzo Barone',
-  playConcept = 'Peddie Scheme Execution'
 }: {
   losY?: number;
   firstDownY?: number;

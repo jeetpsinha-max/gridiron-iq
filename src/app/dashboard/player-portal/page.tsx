@@ -8,31 +8,20 @@
 import React, { useState, useMemo } from 'react';
 import { useSeason } from '@/context/SeasonContext';
 import {
-  Users, Film, Award, Star, CheckCircle2, XCircle, MinusCircle,
-  Play, Shield, Target, Zap, Clock, TrendingUp, Filter, Sparkles, ExternalLink
+  Users, Film, CheckCircle2, XCircle, MinusCircle,
+  Play, ExternalLink
 } from 'lucide-react';
 import Link from 'next/link';
 import { geminiWorkers } from '@/lib/agents/gemini-workers';
 import { PlayAssignmentLog } from '@/lib/data-schemas';
 
 export default function PlayerPortalPage() {
-  const { currentSeason, seasonMetadata, roster, plays, games } = useSeason();
+  const { seasonMetadata, roster, plays } = useSeason();
   const [selectedJersey, setSelectedJersey] = useState<number>(10); // Default to August Cassidy (#10)
 
   const selectedPlayer = useMemo(() => {
     return roster.find(p => p.jerseyNumber === selectedJersey) || roster[0];
   }, [roster, selectedJersey]);
-
-  // Curated personal plays
-  const playerPlays = useMemo(() => {
-    return plays.filter(
-      p => p.targetPlayerJersey === selectedJersey ||
-           p.motionPlayerJersey === selectedJersey ||
-           p.defensivePlayMakerJersey === selectedJersey ||
-           (p.unit === 'OFFENSE' && ['QB', 'RB', 'WR', 'TE', 'OL', 'LT', 'LG', 'C', 'RG', 'RT'].includes(selectedPlayer.primaryPosition)) ||
-           (p.unit === 'DEFENSE' && ['LB', 'DE', 'DT', 'CB', 'FS', 'SS', 'DL', 'DB', 'MLB', 'OLB'].includes(selectedPlayer.primaryPosition))
-    );
-  }, [plays, selectedJersey, selectedPlayer]);
 
   // Generated Assignment Logs (+, -, 0)
   const assignmentLogs: PlayAssignmentLog[] = useMemo(() => {

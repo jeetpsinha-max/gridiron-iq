@@ -8,7 +8,7 @@ import { create } from 'zustand';
 import {
   PlayAnalysis, PlayComment, CoachingActionItem,
   Notification, UserMention, PlayType, PreSnapMotionType,
-  Down, ActionItemStatus, ActionPriority, GameSession,
+  Down, ActionItemStatus, GameSession,
 } from '@/types/football';
 import { MOCK_GAMES, MOCK_NOTIFICATIONS, MOCK_PLAYS, TEAM_ROSTER } from './mock-game-data';
 

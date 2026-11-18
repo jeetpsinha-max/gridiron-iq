@@ -21,7 +21,6 @@ interface SpatialCanvasOverlayProps {
 export function SpatialCanvasOverlay({
   play,
   playbackProgress,
-  isPlaying,
   activeTool = 'NONE',
   penColor = '#f59e0b',
   onTelestrationAdd,

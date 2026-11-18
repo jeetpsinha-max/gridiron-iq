@@ -7,11 +7,11 @@
 
 import React, { useMemo } from 'react';
 import { useSeason } from '@/context/SeasonContext';
-import { Printer, Download, Shield, Target, Zap, Flame, Award, Crosshair, ChevronRight } from 'lucide-react';
+import { Printer, Shield, Target, Zap, Flame, Crosshair } from 'lucide-react';
 import Link from 'next/link';
 
 export default function CallSheetPage() {
-  const { currentSeason, seasonMetadata, games, plays, roster } = useSeason();
+  const { seasonMetadata, roster } = useSeason();
 
   const handlePrint = () => {
     if (typeof window !== 'undefined') {

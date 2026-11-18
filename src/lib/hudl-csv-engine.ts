@@ -3,7 +3,7 @@
 // Ingests raw Hudl CSVs & exports enriched telemetry with EPA & spatial columns
 // ============================================================================
 
-import { HudlInputRow, HudlExportRow, PlayAnalysisData } from './data-schemas';
+import { HudlExportRow, PlayAnalysisData } from './data-schemas';
 
 export class HudlCsvEngine {
   /**

@@ -4,7 +4,6 @@
 // ============================================================================
 
 import { NextRequest, NextResponse } from 'next/server';
-import { MOCK_GAMES } from '@/lib/mock-game-data';
 import { PEDDIE_PLAYERS } from '@/lib/peddie-player-data';
 
 export async function POST(request: NextRequest) {
@@ -16,7 +15,6 @@ export async function POST(request: NextRequest) {
       distance = 4,
       yardline = 65, // 1 to 99
       yardsGained = 0,
-      isPass = true,
       isTouchdown = false,
       isTurnover = false,
       coverageScheme = 'Cover 3 Sky',

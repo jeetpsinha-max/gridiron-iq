@@ -196,7 +196,7 @@ export class GeminiWorkerSuite {
            (p.unit === 'DEFENSE' && ['LB', 'DE', 'DT', 'CB', 'FS', 'SS', 'DL', 'DB', 'MLB', 'OLB'].includes(player.primaryPosition))
     );
 
-    return playerPlays.slice(0, 15).map((p, idx) => {
+    return playerPlays.slice(0, 15).map((p) => {
       const isPositive = p.epa > 0.2 || p.successRate || (p as any).defensivePlayType === 'STOP' || (p as any).defensivePlayType === 'SACK';
       const isNegative = p.epa < -0.8 || p.isTurnover;
 
