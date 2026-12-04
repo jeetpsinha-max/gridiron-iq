@@ -4,13 +4,9 @@ import { useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Swords, Shield, Brain, Sparkles, Target, Zap, Activity,
-  Users, Layers, ArrowRight, Play, CheckCircle2, AlertTriangle,
-  RotateCcw, Compass, Database, Code, Sliders, ChevronRight,
-  TrendingUp, Award, Flame, Film, UserCheck, UserX, Cpu
+  Swords, Shield, Brain, Sparkles, Target,
+  Users, Database, TrendingUp, Film, UserCheck, UserX, Cpu
 } from 'lucide-react';
-import { TEAM_ROSTER, MOCK_GAMES } from '@/lib/mock-game-data';
-import { aggregateEPA } from '@/lib/epa-calculator';
 import { useSeason } from '@/context/SeasonContext';
 import { AntigravityTacticalHUD } from '@/components/AntigravityTacticalHUD';
 
@@ -151,7 +147,7 @@ const DEFENSIVE_FRONTS = [
 export default function OffensiveCoachPage() {
   const params = useParams();
   const router = useRouter();
-  const { currentSeason, seasonMetadata, games, roster } = useSeason();
+  const { currentSeason, games } = useSeason();
   const gameId = (params?.id as string) || games[0]?.id || 'peddie-blair-2025';
 
   // State
@@ -160,7 +156,6 @@ export default function OffensiveCoachPage() {
   const [selectedCoverage, setSelectedCoverage] = useState<string>('COVER_3');
   const [selectedFront, setSelectedFront] = useState<string>('4-3-over');
   const [selectedDownDistance, setSelectedDownDistance] = useState<string>('1st-10');
-  const [selectedFieldZone, setSelectedFieldZone] = useState<string>('midfield');
 
   // Key Athlete Availability Toggle (Starters Active vs Out)
   const [availablePlayers, setAvailablePlayers] = useState<{ [key: string]: boolean }>({
@@ -187,14 +182,11 @@ export default function OffensiveCoachPage() {
 
   // Machine Learning Counter-Play Synthesis Engine (ml-best-practices)
   const generatedPlayCalls = useMemo(() => {
-    const isCover1 = selectedCoverage === 'COVER_1';
     const isCover2 = selectedCoverage === 'COVER_2';
     const isCover3 = selectedCoverage === 'COVER_3';
-    const isCover4 = selectedCoverage === 'COVER_4';
     const isCover0 = selectedCoverage === 'COVER_0';
 
     const isLightBox = selectedFront === '3-4-okie' || selectedFront === '3-3-5-nickel';
-    const isHeavyBox = selectedFront === '5-2-blitz' || selectedFront === '6-2-goal-line';
 
     const plays = [];
 

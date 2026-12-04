@@ -4,17 +4,17 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import {
   ListChecks, Clock, Eye, CheckCircle2, AlertTriangle,
-  User, Play, ChevronRight, Filter, RotateCcw,
+  Play, Filter,
 } from 'lucide-react';
 import { usePeddieSACStore } from '@/lib/store';
 import { CoachingActionItem, ActionItemStatus, ActionPriority } from '@/types/football';
-import { getPriorityColor, getStatusColor, formatTime } from '@/lib/utils';
+import { getPriorityColor, formatTime } from '@/lib/utils';
 
 function ActionCard({ item, onStatusChange }: {
   item: CoachingActionItem;
   onStatusChange: (id: string, status: ActionItemStatus) => void;
 }) {
-  const { activeGame, setActiveGame } = usePeddieSACStore();
+  const { activeGame } = usePeddieSACStore();
   const play = activeGame?.plays.find(p => p.id === item.playId);
 
   return (
@@ -95,11 +95,10 @@ function ActionCard({ item, onStatusChange }: {
   );
 }
 
-function KanbanColumn({ title, icon: Icon, items, status, color, onStatusChange }: {
+function KanbanColumn({ title, icon: Icon, items, color, onStatusChange }: {
   title: string;
   icon: React.ElementType;
   items: CoachingActionItem[];
-  status: ActionItemStatus;
   color: string;
   onStatusChange: (id: string, status: ActionItemStatus) => void;
 }) {
@@ -193,7 +192,6 @@ export default function ActionsPage() {
           title="To Do"
           icon={Clock}
           items={todoItems}
-          status="TODO"
           color="var(--text-muted)"
           onStatusChange={updateActionItemStatus}
         />
@@ -201,7 +199,6 @@ export default function ActionsPage() {
           title="In Review"
           icon={Eye}
           items={reviewItems}
-          status="IN_REVIEW"
           color="var(--accent-amber)"
           onStatusChange={updateActionItemStatus}
         />
@@ -209,7 +206,6 @@ export default function ActionsPage() {
           title="Resolved"
           icon={CheckCircle2}
           items={resolvedItems}
-          status="RESOLVED"
           color="var(--accent-emerald)"
           onStatusChange={updateActionItemStatus}
         />

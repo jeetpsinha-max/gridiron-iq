@@ -2,24 +2,19 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import {
   BarChart3, TrendingUp, Target, Zap, Activity,
   ArrowUpRight, ArrowDownRight, Minus, Shield, Award,
-  Sparkles, Layers, RefreshCw, ChevronRight, HelpCircle,
-  PieChart as PieIcon, Flame, Filter, Calendar, Skull,
-  CheckCircle2, Swords, Crosshair, Cpu, Database, Sliders,
-  HelpCircle as QuestionIcon, PlayCircle, BarChart2,
-  PieChart as PieChartIcon, Share2, Download, Copy, Check,
-  Grid, Compass, Gauge, AlertCircle
+  Sparkles, Layers, Flame, Calendar, Skull,
+  Swords, Cpu, Database, BarChart2, Copy, Check,
+  Grid, Compass
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Legend,
-  PieChart, Pie, Cell, LineChart, Line, Area, AreaChart, ScatterChart, Scatter, ZAxis
+  Area, AreaChart
 } from 'recharts';
 import { usePeddieSACStore } from '@/lib/store';
-import { PlayAnalysis, PreSnapMotionType, PlayType } from '@/types/football';
+import { PlayAnalysis } from '@/types/football';
 import {
   aggregateEPA,
   computeDownDistanceMatrix,
@@ -29,7 +24,6 @@ import {
   computePersonnelSplits,
   computeMotionLift,
 } from '@/lib/epa-calculator';
-import { MOCK_GAMES } from '@/lib/mock-game-data';
 import { useSeason } from '@/context/SeasonContext';
 
 // ---- Metric Card Component ----
@@ -94,9 +88,9 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
 export default function AnalyticsPage() {
   const params = useParams();
   const router = useRouter();
-  const { currentSeason, seasonMetadata, games } = useSeason();
+  const { seasonMetadata, games } = useSeason();
   const gameId = (params?.id as string) || 'all-season';
-  const { setActiveGame, activeGame } = usePeddieSACStore();
+  const { setActiveGame } = usePeddieSACStore();
 
   const [selectedDataset, setSelectedDataset] = useState<string>(gameId);
   const [activeUnit, setActiveUnit] = useState<'ALL' | 'OFFENSE' | 'DEFENSE'>('ALL');

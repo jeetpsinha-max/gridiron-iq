@@ -1,19 +1,15 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Shield, Play, Swords, Sparkles, Trophy, Users, BarChart3,
-  Crosshair, Video, ArrowRight, Zap, Target, Activity, Flame,
-  CheckCircle2, Compass, Award, ExternalLink, RefreshCw, Layers
+  Shield, Play, Swords, Sparkles, Users, BarChart3,
+  Crosshair, Video, ArrowRight, Zap, Target
 } from 'lucide-react';
-import { PEDDIE_PLAYERS } from '@/lib/peddie-player-data';
-import { MOCK_GAMES } from '@/lib/mock-game-data';
 
 export default function HomePage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'EPA_TESTER' | 'ROSTER' | 'SCHEDULE'>('OVERVIEW');
   const [calcDown, setCalcDown] = useState<number>(3);
   const [calcDistance, setCalcDistance] = useState<number>(4);
   const [calcYardline, setCalcYardline] = useState<number>(65);
@@ -27,8 +23,6 @@ export default function HomePage() {
   const newYd = Math.min(99, calcYardline + calcGain);
   const epAfter = +(6.0 * (1.0 - Math.pow((100 - newYd) / 100.0, 1.3))).toFixed(2);
   const epaResult = +(epAfter - epBefore).toFixed(2);
-
-  const starAthletes = PEDDIE_PLAYERS.slice(0, 4);
 
   return (
     <div className="min-h-screen bg-[#05070D] text-slate-100 font-sans selection:bg-amber-400 selection:text-slate-950 relative overflow-x-hidden">

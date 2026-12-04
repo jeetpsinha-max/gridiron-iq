@@ -5,7 +5,7 @@
 // Synchronizes active season across all routes & persists to localStorage / URL
 // ============================================================================
 
-import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import {
   SeasonId,
@@ -65,7 +65,7 @@ export function SeasonProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const setSeason = (season: SeasonId) => {
+  const setSeason = useCallback((season: SeasonId) => {
     if (!SUPPORTED_SEASONS.includes(season)) return;
     setCurrentSeasonState(season);
     if (typeof window !== 'undefined') {
@@ -74,7 +74,7 @@ export function SeasonProvider({ children }: { children: ReactNode }) {
       params.set('season', season);
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     }
-  };
+  }, [router, pathname]);
 
   const seasonMetadata = useMemo(() => getSeasonMetadata(currentSeason), [currentSeason]);
   const availableSeasons = useMemo(() => SEASONS_LIST, []);
@@ -95,7 +95,7 @@ export function SeasonProvider({ children }: { children: ReactNode }) {
     isHistorical: currentSeason === '2024-2025',
     isCurrent: currentSeason === '2025-2026',
     isProjected: currentSeason === '2026-2027',
-  }), [currentSeason, seasonMetadata, availableSeasons, games, plays, roster, kpis]);
+  }), [currentSeason, setSeason, seasonMetadata, availableSeasons, games, plays, roster, kpis]);
 
   return (
     <SeasonContext.Provider value={value}>

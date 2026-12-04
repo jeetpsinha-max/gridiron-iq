@@ -1,13 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Film, Sparkles, BarChart3, Users, FileText, CheckSquare,
-  Trophy, Shield, Zap, Target, Gauge, Star, ChevronRight,
-  TrendingUp, Play, Award, Calendar, ExternalLink, ArrowUpRight,
-  Layers, History, Crosshair, Swords, Calculator
+  Film, Trophy, Shield, Star, ChevronRight,
+  TrendingUp, Play, Swords
 } from 'lucide-react';
 import { useSeason } from '@/context/SeasonContext';
 import { AntigravityTacticalHUD } from '@/components/AntigravityTacticalHUD';
@@ -165,7 +163,7 @@ export default function DashboardOverviewPage() {
             </div>
 
             <div className="space-y-2.5">
-              {topAthletes.map((athlete, idx) => {
+              {topAthletes.map((athlete) => {
                 const grade = athlete.filmAnalytics?.seasonGrade || 75;
                 return (
                   <div

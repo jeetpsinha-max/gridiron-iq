@@ -93,7 +93,6 @@ function buildSpatialTracking({
   rbName = 'Jeremiah Davis',
   targetJersey = 5,
   targetName = 'Lorenzo Barone',
-  playConcept = 'Peddie Scheme Execution'
 }: {
   losY?: number;
   firstDownY?: number;
@@ -103,7 +102,6 @@ function buildSpatialTracking({
   rbName?: string;
   targetJersey?: number;
   targetName?: string;
-  playConcept?: string;
 }): PlayTrackingData {
   const offense: TrackedPlayer[] = [
     {

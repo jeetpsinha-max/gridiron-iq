@@ -100,10 +100,8 @@ export class ClaudeLeadOrchestrator {
     distance: number,
     yardLine: number, // 1-99 (distance to goal)
     scoreDiff: number, // e.g. -4 = trailing by 4
-    timeRemainingSec: number = 900 // default 4th quarter 15:00
   ): WinProbabilityDecision {
     const isGoalToGo = yardLine <= 10;
-    const isShortYardage = distance <= 2;
     const isFieldGoalRange = yardLine <= 35;
 
     let convProb = 0.72 - (distance * 0.045);

@@ -4,24 +4,17 @@ import { useEffect, useState, useRef, useCallback, useMemo, Suspense } from 'rea
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Play, Pause, SkipBack, SkipForward, ChevronLeft, ChevronRight,
-  ChevronDown, Search, Eye, EyeOff, Navigation, Shield, Users,
-  Sparkles, TrendingUp, Film, CheckCircle2, MessageSquare, Target,
-  Zap, Compass, PlayCircle, RotateCw, Repeat, Radio, Gauge,
-  Tv, SplitSquareVertical, Video, Flame, Award, Trophy, Globe,
-  Volume2, VolumeX, Maximize2, AlertCircle, RefreshCw
+  Play, Pause, ChevronLeft, ChevronRight,
+  Search, Navigation, Shield, Users,
+  Sparkles, Film, MessageSquare, Target,
+  RotateCw, Repeat, Radio, Gauge,
+  SplitSquareVertical, Video, Globe
 } from 'lucide-react';
 import { usePeddieSACStore } from '@/lib/store';
 import { PlayAnalysis, TrackedPlayer, PlayTrackingData, BallTrajectory } from '@/types/football';
-import {
-  formatTime, getPlayTypeBadgeColor,
-  getEpaColor,
-} from '@/lib/utils';
-import { TEAM_ROSTER, MOCK_GAMES } from '@/lib/mock-game-data';
+import { formatTime } from '@/lib/utils';
 import { useSeason } from '@/context/SeasonContext';
 import { BroadcastHud } from '@/components/video-player/BroadcastHud';
-import { SpatialCanvasOverlay } from '@/components/video-player/SpatialCanvasOverlay';
-import { TelestrationSuite } from '@/components/video-player/TelestrationSuite';
 import { discoveryEngine, IngestionLogMessage } from '@/lib/discovery-engine';
 import { geminiWorkers } from '@/lib/agents/gemini-workers';
 import { hudlCsvEngine } from '@/lib/hudl-csv-engine';
@@ -292,22 +285,15 @@ function PlayerTrackingOverlay({
 interface BroadcastHighlightCanvasProps {
   activePlay: PlayAnalysis;
   currentTime: number;
-  isPlaying: boolean;
-  gameDuration: number;
-  highlightMode: boolean;
 }
 
 function BroadcastHighlightCanvas({
   activePlay,
   currentTime,
-  isPlaying,
-  gameDuration,
-  highlightMode,
 }: BroadcastHighlightCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const playStart = activePlay?.videoTimestampStart ?? 0;
-  const playSnap = activePlay?.videoTimestampSnap ?? (playStart + 3);
   const playEnd = activePlay?.videoTimestampEnd ?? (playStart + 8);
   const playDuration = Math.max(playEnd - playStart, 1);
   const playProgress = Math.max(0, Math.min(1, (currentTime - playStart) / playDuration));
@@ -325,8 +311,6 @@ function BroadcastHighlightCanvas({
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-
-    let animFrameId: number;
 
     const render = () => {
       const w = canvas.width;
@@ -663,7 +647,6 @@ function VideoPlayer({
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const videoElementRef = useRef<HTMLVideoElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [currentStroke, setCurrentStroke] = useState<{ x: number; y: number }[]>([]);
 
@@ -676,14 +659,14 @@ function VideoPlayer({
   const [showBall, setShowBall] = useState(true);
   const [showVectors, setShowVectors] = useState(true);
   const [showCoverage, setShowCoverage] = useState(true);
-  const [showLabels, setShowLabels] = useState(true);
+  const showLabels = true;
   const [loopPlay, setLoopPlay] = useState(true);
   const [autoAdvance, setAutoAdvance] = useState(false);
 
   const speedOptions = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
   const [showSpeedMenu, setShowSpeedMenu] = useState(false);
 
-  const plays = activeGame?.plays ?? [];
+  const plays = useMemo(() => activeGame?.plays ?? [], [activeGame]);
   const gameDuration = activeGame?.duration ?? 180;
   const progressPct = (currentTime / gameDuration) * 100;
 
@@ -861,13 +844,9 @@ function VideoPlayer({
                   <BroadcastHighlightCanvas
                     activePlay={activePlay}
                     currentTime={currentTime}
-                    isPlaying={isPlaying}
-                    gameDuration={gameDuration}
-                    highlightMode={highlightReelMode}
                   />
                   <BroadcastHud
                     play={activePlay as any}
-                    playbackTimeSec={currentTime}
                     homeTeam="PEDDIE"
                     awayTeam={activeGame?.opponent?.toUpperCase() || 'OPPONENT'}
                     homeScore={activeGame?.homeScore ?? 28}
@@ -1299,11 +1278,9 @@ function VideoPlayer({
 
 function PlayByPlayList() {
   const { activeGame, activePlay, setActivePlay, seekToPlay, setIsPlaying } = usePeddieSACStore();
-  const plays = activeGame?.plays ?? [];
+  const plays = useMemo(() => activeGame?.plays ?? [], [activeGame]);
 
   const [highlightFilter, setHighlightFilter] = useState<'ALL' | 'HIGHLIGHTS' | 'TOUCHDOWNS' | 'EXPLOSIVE' | 'SACKS' | 'TURNOVERS' | 'FOURTH_DOWN'>('ALL');
-  const [unitFilter, setUnitFilter] = useState<'ALL' | 'OFFENSE' | 'DEFENSE'>('ALL');
-  const [quarterFilter, setQuarterFilter] = useState<'ALL' | 1 | 2 | 3 | 4>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -1324,8 +1301,6 @@ function PlayByPlayList() {
         if (p.down !== 4) return false;
       }
 
-      if (unitFilter !== 'ALL' && p.unit && p.unit !== unitFilter) return false;
-      if (quarterFilter !== 'ALL' && p.quarter !== quarterFilter) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         return (
@@ -1337,7 +1312,7 @@ function PlayByPlayList() {
       }
       return true;
     });
-  }, [plays, highlightFilter, unitFilter, quarterFilter, searchQuery]);
+  }, [plays, highlightFilter, searchQuery]);
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-slate-950 border border-white/10 rounded-lg">

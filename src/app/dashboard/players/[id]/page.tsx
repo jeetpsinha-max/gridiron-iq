@@ -2,12 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import {
   Users, Search, Star, Award, TrendingUp,
-  ChevronRight, ExternalLink, Play, CheckCircle2, AlertTriangle,
-  GraduationCap, Calendar, Ruler, Weight, Grid, List, Sparkles,
-  BookOpen, X, Shield, Target, Flame, Gauge, Zap, Trophy, Video, Globe,
+  ChevronRight, ExternalLink, Play, CheckCircle2,
+  GraduationCap, Grid, List, Sparkles,
+  BookOpen, X, Target, Gauge, Zap, Trophy, Video, Globe,
   Printer
 } from 'lucide-react';
 import {
@@ -20,7 +19,7 @@ import { PlayerProfile } from '@/types/football';
 export default function PlayerTrackerPage() {
   const params = useParams();
   const router = useRouter();
-  const { currentSeason, seasonMetadata, roster, kpis } = useSeason();
+  const { seasonMetadata, roster, kpis } = useSeason();
   const gameId = (params?.id as string) || 'peddie-blair-2025';
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -90,7 +89,7 @@ export default function PlayerTrackerPage() {
       }
       return 0;
     });
-  }, [searchQuery, selectedClass, selectedPositionGroup, selectedGradeTier, sortBy]);
+  }, [roster, searchQuery, selectedClass, selectedPositionGroup, selectedGradeTier, sortBy]);
 
   // Aggregate KPIs
   const totalRosterCount = roster.length;
@@ -103,16 +102,6 @@ export default function PlayerTrackerPage() {
     const g = p.filmAnalytics?.seasonGrade ?? 0;
     return g >= 80 && g < 85;
   }).length;
-
-  const getTierColor = (tier?: string) => {
-    switch (tier) {
-      case 'ELITE': return 'from-amber-400 to-amber-600 text-amber-950 border-amber-300';
-      case 'ALL_MAPL': return 'from-indigo-400 to-indigo-600 text-white border-indigo-300';
-      case 'IMPACT_STARTER': return 'from-cyan-400 to-cyan-600 text-slate-950 border-cyan-300';
-      case 'ROTATION': return 'from-emerald-400 to-emerald-600 text-slate-950 border-emerald-300';
-      default: return 'from-slate-600 to-slate-700 text-slate-200 border-slate-500';
-    }
-  };
 
   const getTierBadgeStyle = (score: number) => {
     if (score >= 90) return 'bg-amber-500/20 text-amber-300 border-amber-400/40';

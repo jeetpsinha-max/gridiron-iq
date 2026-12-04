@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react';
 import {
-  Brain, Zap, Target, Shield, Award, Sparkles, CheckCircle2,
-  ChevronRight, RefreshCw, Calculator, Compass, Flame, Play
+  Brain, Zap, Sparkles, RefreshCw, Calculator
 } from 'lucide-react';
 
 export function AntigravityTacticalHUD() {

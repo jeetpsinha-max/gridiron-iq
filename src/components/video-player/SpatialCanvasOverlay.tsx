@@ -11,7 +11,6 @@ import { PlayAnalysisData, Point2D, TelestrationStroke } from '@/lib/data-schema
 interface SpatialCanvasOverlayProps {
   play: PlayAnalysisData;
   playbackProgress: number; // 0.0 to 1.0 normalized progress of active play
-  isPlaying: boolean;
   activeTool?: 'NONE' | 'PEN' | 'ARROW' | 'ZONE_BOX' | 'SPOTLIGHT';
   penColor?: string;
   onTelestrationAdd?: (stroke: TelestrationStroke) => void;
@@ -21,7 +20,6 @@ interface SpatialCanvasOverlayProps {
 export function SpatialCanvasOverlay({
   play,
   playbackProgress,
-  isPlaying,
   activeTool = 'NONE',
   penColor = '#f59e0b',
   onTelestrationAdd,

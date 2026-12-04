@@ -7,8 +7,8 @@
 
 import React from 'react';
 import {
-  PenTool, ArrowRight, Square, Circle, Type, Trash2,
-  Play, Pause, SkipBack, SkipForward, RotateCcw, FastForward
+  PenTool, ArrowRight, Square, Trash2,
+  Play, Pause, SkipBack, SkipForward
 } from 'lucide-react';
 
 interface TelestrationSuiteProps {

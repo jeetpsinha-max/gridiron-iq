@@ -11,7 +11,6 @@ import { Shield, Target, Zap, Clock, Activity, Gauge } from 'lucide-react';
 
 interface BroadcastHudProps {
   play: PlayAnalysisData;
-  playbackTimeSec: number;
   homeTeam?: string;
   awayTeam?: string;
   homeScore?: number;
@@ -23,7 +22,6 @@ interface BroadcastHudProps {
 
 export function BroadcastHud({
   play,
-  playbackTimeSec,
   homeTeam = 'PEDDIE',
   awayTeam = 'OPPONENT',
   homeScore = 28,
@@ -32,7 +30,6 @@ export function BroadcastHud({
   quarter = 1,
   pressureTimeSec = 2.4,
 }: BroadcastHudProps) {
-  const isOffense = play.unit === 'OFFENSE';
   const epa = play.epa;
   const isPositiveEpa = epa >= 0;
 

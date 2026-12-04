@@ -3,7 +3,7 @@
 // Discovers, scrapes, normalizes, and ingests authentic game film and telemetry
 // ============================================================================
 
-import { GameIngestionSchema, GameIngestionData, PlayAnalysisData, PlayerDossier } from './data-schemas';
+import { GameIngestionSchema, GameIngestionData } from './data-schemas';
 import { getSeasonGames, getSeasonRoster } from './seasons-data';
 import { SeasonId } from '@/types/football';
 
@@ -184,7 +184,7 @@ class RealDataDiscoveryEngine {
   /**
    * Ingests a direct raw video file or stream URL into the CV spatial processing pipeline.
    */
-  public async ingestVideoFeed(fileOrUrl: File | string, gameId: string): Promise<{ success: boolean; streamUrl: string; durationSec: number }> {
+  public async ingestVideoFeed(fileOrUrl: File | string): Promise<{ success: boolean; streamUrl: string; durationSec: number }> {
     const isUrl = typeof fileOrUrl === 'string';
     const filename = isUrl ? fileOrUrl : (fileOrUrl as File).name;
 

@@ -3,21 +3,19 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import {
-  FileText, Download, FileSpreadsheet, Film, Printer,
-  ChevronRight, CheckCircle2, BarChart3, Target, Zap,
-  Users, MessageSquare, ListChecks, Shield, Flame, Award, Crosshair
+  FileText, Download, FileSpreadsheet, Printer,
+  ChevronRight, CheckCircle2, Target, Zap,
+  MessageSquare, ListChecks, Shield, Crosshair
 } from 'lucide-react';
 import { usePeddieSACStore } from '@/lib/store';
-import { MOCK_BOX_SCORE, MOCK_DRIVES } from '@/lib/mock-game-data';
+import { MOCK_BOX_SCORE } from '@/lib/mock-game-data';
 import { aggregateEPA } from '@/lib/epa-calculator';
 import { getEpaColor, formatTime } from '@/lib/utils';
-import { useSeason } from '@/context/SeasonContext';
 import { claudeOrchestrator } from '@/lib/agents/claude-orchestrator';
 
 export default function ReportsPage() {
   const params = useParams();
   const gameId = params.id as string;
-  const { currentSeason, seasonMetadata, games } = useSeason();
   const { setActiveGame, activeGame, actionItems } = usePeddieSACStore();
   const [exporting, setExporting] = useState<string | null>(null);
 
@@ -25,7 +23,7 @@ export default function ReportsPage() {
     setActiveGame(gameId);
   }, [gameId, setActiveGame]);
 
-  const plays = activeGame?.plays ?? [];
+  const plays = useMemo(() => activeGame?.plays ?? [], [activeGame]);
   const stats = aggregateEPA(plays);
   const box = MOCK_BOX_SCORE;
 
