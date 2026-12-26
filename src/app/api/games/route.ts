@@ -4,11 +4,13 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { getSeasonGames, getSeasonGameById, getSeasonMetadata } from '@/lib/seasons-data';
-import { SeasonId } from '@/types/football';
+import { parseSeason } from '@/lib/api-params';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const season = (searchParams.get('season') || '2025-2026') as SeasonId;
+  const parsed = parseSeason(searchParams);
+  if (!parsed.ok) return parsed.response;
+  const season = parsed.season;
   const id = searchParams.get('id');
 
   const seasonMeta = getSeasonMetadata(season);

@@ -3,16 +3,24 @@
 // ============================================================================
 
 import { NextRequest, NextResponse } from 'next/server';
-import { MOCK_GAMES } from '@/lib/mock-game-data';
+import { getSeasonGames } from '@/lib/seasons-data';
+import { parseSeason } from '@/lib/api-params';
+
+const pct = (part: number, whole: number) => (whole ? Number(((part / whole) * 100).toFixed(1)) : 0);
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const gameId = searchParams.get('gameId');
+  const parsed = parseSeason(searchParams);
+  if (!parsed.ok) return parsed.response;
+  const games = getSeasonGames(parsed.season);
 
-  let plays = MOCK_GAMES.flatMap(g => g.plays);
+  let plays = games.flatMap(g => g.plays);
   if (gameId && gameId !== 'ALL') {
-    const g = MOCK_GAMES.find(g => g.id === gameId);
-    if (g) plays = g.plays;
+    const g = games.find(g => g.id === gameId);
+    // An unknown id used to fall through to the whole season's numbers.
+    if (!g) return NextResponse.json({ error: 'Game not found', gameId, season: parsed.season }, { status: 404 });
+    plays = g.plays;
   }
 
   // Motion vs Static breakdown
@@ -39,18 +47,20 @@ export async function GET(request: NextRequest) {
   const coverageTendencies = Object.entries(coverageMap).map(([scheme, data]) => ({
     scheme,
     frequency: data.count,
-    frequencyPct: Number(((data.count / plays.length) * 100).toFixed(1)),
+    frequencyPct: pct(data.count, plays.length),
     avgEpaAllowed: Number((data.epaTotal / data.count).toFixed(3)),
     successRatePct: Number(((data.successCount / data.count) * 100).toFixed(1)),
   })).sort((a, b) => b.frequency - a.frequency);
 
   return NextResponse.json({
     success: true,
+    season: parsed.season,
+    gameId: gameId || 'ALL',
     totalPlaysSampled: plays.length,
     motionTelemetry: {
       motionPlayCount: motionPlays.length,
       staticPlayCount: staticPlays.length,
-      motionRatePct: Number(((motionPlays.length / plays.length) * 100).toFixed(1)),
+      motionRatePct: pct(motionPlays.length, plays.length),
       motionAvgEpa,
       staticAvgEpa,
       motionEpaLift,
