@@ -8,6 +8,7 @@ import {
   TrendingUp, Play, Swords
 } from 'lucide-react';
 import { useSeason } from '@/context/SeasonContext';
+import { PopNumber } from '@/components/Motion';
 import { AntigravityTacticalHUD } from '@/components/AntigravityTacticalHUD';
 
 export default function DashboardOverviewPage() {
@@ -100,7 +101,7 @@ export default function DashboardOverviewPage() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
           <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 shadow-lg">
             <div className="text-[10px] text-slate-400 uppercase">TOTAL FILM PLAYS</div>
-            <div className="text-2xl font-black text-white mt-1">{kpis.totalPlays}</div>
+            <div className="text-2xl font-black text-white mt-1"><PopNumber value={kpis.totalPlays} /></div>
             <div className="text-[10px] text-emerald-400 mt-1 flex items-center gap-1">
               <TrendingUp className="w-3 h-3" />
               {games.length} Season Games
@@ -109,7 +110,7 @@ export default function DashboardOverviewPage() {
 
           <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 shadow-lg">
             <div className="text-[10px] text-slate-400 uppercase">MOTION EPA LIFT</div>
-            <div className="text-2xl font-black text-amber-300 mt-1">+{kpis.motionEpaLift}</div>
+            <div className="text-2xl font-black text-amber-300 mt-1">+<PopNumber value={kpis.motionEpaLift} /></div>
             <div className="text-[10px] text-slate-400 mt-1">
               {kpis.motionEpaAvg} Motion vs {kpis.nonMotionEpaAvg} Static
             </div>
@@ -118,7 +119,7 @@ export default function DashboardOverviewPage() {
           <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 shadow-lg">
             <div className="text-[10px] text-slate-400 uppercase">OFFENSE VS DEFENSE</div>
             <div className="text-2xl font-black text-indigo-300 mt-1">
-              {kpis.offensePlaysCount} <span className="text-sm text-slate-500 font-normal">/ {kpis.defensePlaysCount}</span>
+              <PopNumber value={kpis.offensePlaysCount} /> <span className="text-sm text-slate-500 font-normal">/ {kpis.defensePlaysCount}</span>
             </div>
             <div className="text-[10px] text-slate-400 mt-1">
               {seasonMetadata.successRatePct}% Success Rate
@@ -128,7 +129,7 @@ export default function DashboardOverviewPage() {
           <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 shadow-lg">
             <div className="text-[10px] text-slate-400 uppercase">EXPLOSIVE PLAYS</div>
             <div className="text-2xl font-black text-emerald-300 mt-1">
-              {plays.filter(p => (p.yardsGained || 0) >= 15).length}
+              <PopNumber value={plays.filter(p => (p.yardsGained || 0) >= 15).length} />
             </div>
             <div className="text-[10px] text-emerald-400 mt-1">
               {((plays.filter(p => (p.yardsGained || 0) >= 15).length / (plays.length || 1)) * 100).toFixed(1)}% of all snaps
@@ -137,7 +138,7 @@ export default function DashboardOverviewPage() {
 
           <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 shadow-lg">
             <div className="text-[10px] text-slate-400 uppercase">ROSTER ATHLETES</div>
-            <div className="text-2xl font-black text-purple-300 mt-1">{roster.length}</div>
+            <div className="text-2xl font-black text-purple-300 mt-1"><PopNumber value={roster.length} /></div>
             <div className="text-[10px] text-purple-400 mt-1">
               {roster.filter(p => (p.filmAnalytics?.seasonGrade || 0) >= 90).length} Elite Tier (90+)
             </div>

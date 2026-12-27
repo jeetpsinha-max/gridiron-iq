@@ -6,8 +6,7 @@ import {
   BarChart3, TrendingUp, Target, Zap, Activity,
   ArrowUpRight, ArrowDownRight, Minus, Shield, Award,
   Sparkles, Layers, Flame, Calendar, Skull,
-  Swords, Cpu, Database, BarChart2, Copy, Check,
-  Grid, Compass
+  Swords, Cpu, Database, BarChart2, Copy,   Grid, Compass
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -24,6 +23,7 @@ import {
   computePersonnelSplits,
   computeMotionLift,
 } from '@/lib/epa-calculator';
+import { DoneIcon } from '@/components/Motion';
 import { useSeason } from '@/context/SeasonContext';
 
 // ---- Metric Card Component ----
@@ -1211,7 +1211,7 @@ export default function AnalyticsPage() {
               onClick={() => handleCopySql(`-- BigQuery AI Telemetry Model Query\nSELECT * FROM AI.KEY_DRIVERS(TABLE \`gridiron_iq.peddie_telemetry_2025\`, 'epa_gained');`)}
               className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow-md"
             >
-              {copiedSql ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <DoneIcon done={copiedSql} icon={Copy} />
               <span>{copiedSql ? 'Copied SQL' : 'Copy Query'}</span>
             </button>
           </div>

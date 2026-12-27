@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import {
   Brain, Zap, Sparkles, RefreshCw, Calculator
 } from 'lucide-react';
+import { AnswerBeingWritten, PopNumber } from '@/components/Motion';
 
 export function AntigravityTacticalHUD() {
   const [activeTab, setActiveTab] = useState<'COUNTER' | 'FOURTH_DOWN' | 'EPA'>('COUNTER');
@@ -15,9 +16,12 @@ export function AntigravityTacticalHUD() {
   const [gain, setGain] = useState<number>(12);
   const [loading, setLoading] = useState<boolean>(false);
   const [result, setResult] = useState<any>(null);
+  const [failed, setFailed] = useState<boolean>(false);
 
   const handleQueryAgent = async () => {
     setLoading(true);
+    setResult(null);
+    setFailed(false);
     try {
       const res = await fetch('/api/antigravity', {
         method: 'POST',
@@ -32,10 +36,12 @@ export function AntigravityTacticalHUD() {
           defensiveFront: front,
         }),
       });
+      if (!res.ok) throw new Error(`Co-pilot answered ${res.status}`);
       const data = await res.json();
       setResult(data);
     } catch (e) {
       console.error(e);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -65,7 +71,7 @@ export function AntigravityTacticalHUD() {
         {/* Tab Selector */}
         <div className="flex bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs font-medium">
           <button
-            onClick={() => { setActiveTab('COUNTER'); setResult(null); }}
+            onClick={() => { setActiveTab('COUNTER'); setResult(null); setFailed(false); }}
             className={`px-3 py-1.5 rounded-lg transition-all ${
               activeTab === 'COUNTER' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -73,7 +79,7 @@ export function AntigravityTacticalHUD() {
             Tactical Counter
           </button>
           <button
-            onClick={() => { setActiveTab('FOURTH_DOWN'); setResult(null); }}
+            onClick={() => { setActiveTab('FOURTH_DOWN'); setResult(null); setFailed(false); }}
             className={`px-3 py-1.5 rounded-lg transition-all ${
               activeTab === 'FOURTH_DOWN' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -81,7 +87,7 @@ export function AntigravityTacticalHUD() {
             4th-Down Model
           </button>
           <button
-            onClick={() => { setActiveTab('EPA'); setResult(null); }}
+            onClick={() => { setActiveTab('EPA'); setResult(null); setFailed(false); }}
             className={`px-3 py-1.5 rounded-lg transition-all ${
               activeTab === 'EPA' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -129,7 +135,7 @@ export function AntigravityTacticalHUD() {
               onChange={(e) => setYardline(Number(e.target.value))}
               className="w-full accent-indigo-500"
             />
-            <span className="text-xs font-mono font-bold bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800 text-indigo-300 min-w-[50px] text-center">
+            <span className="text-xs font-mono font-bold bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800 text-indigo-300 min-w-[50px] whitespace-nowrap text-center">
               {yardline > 50 ? `Opp ${100 - yardline}` : `Own ${yardline}`}
             </span>
           </div>
@@ -209,18 +215,27 @@ export function AntigravityTacticalHUD() {
         </div>
       )}
 
+      {loading && (
+        <AnswerBeingWritten label={activeTab === 'COUNTER' ? 'Looking for a counter to this defense' : activeTab === 'FOURTH_DOWN' ? 'Weighing go, kick and punt' : 'Working out what the play was worth'} />
+      )}
+      {failed && (
+        <p role="alert" className="fx-shake mt-4 p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 text-xs font-semibold text-rose-300">
+          The co-pilot didn&apos;t answer. Check your connection and try again.
+        </p>
+      )}
+
       {/* Reasoning Results Presentation */}
       {result && (
         <div className="mt-4 pt-4 border-t border-slate-800/80 bg-slate-950/60 rounded-xl p-4 border border-indigo-500/20">
           {activeTab === 'COUNTER' && result.synthesizedCounterPlay && (
-            <div className="space-y-3">
+            <div className="fx-build space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Zap className="w-4 h-4 text-amber-400" />
                   Synthesized Counter Scheme
                 </span>
                 <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                  +{result.synthesizedCounterPlay.projectedEpa} Expected EPA
+                  +<PopNumber value={result.synthesizedCounterPlay.projectedEpa} /> Expected EPA
                 </span>
               </div>
               <h4 className="text-base font-bold text-white">{result.synthesizedCounterPlay.conceptName}</h4>
@@ -241,7 +256,7 @@ export function AntigravityTacticalHUD() {
           )}
 
           {activeTab === 'FOURTH_DOWN' && result.rankedOptions && (
-            <div className="space-y-3">
+            <div className="fx-build space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider">
                   Optimal Recommendation:
@@ -270,13 +285,13 @@ export function AntigravityTacticalHUD() {
           )}
 
           {activeTab === 'EPA' && result.epa !== undefined && (
-            <div className="space-y-3">
+            <div className="fx-build space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider">EPA Play Outcome</span>
                 <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${
                   result.epa >= 0 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
                 }`}>
-                  {result.epa >= 0 ? `+${result.epa}` : result.epa} EPA
+                  <PopNumber value={result.epa >= 0 ? `+${result.epa}` : result.epa} /> EPA
                 </span>
               </div>
               <p className="text-sm font-semibold text-white">{result.description}</p>

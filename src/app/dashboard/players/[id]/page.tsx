@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import {
   Users, Search, Star, Award, TrendingUp,
@@ -13,6 +13,8 @@ import {
   RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
   Radar, ResponsiveContainer, Tooltip
 } from 'recharts';
+import { PopNumber } from '@/components/Motion';
+import { dissolve } from '@/lib/motion';
 import { useSeason } from '@/context/SeasonContext';
 import { PlayerProfile } from '@/types/football';
 
@@ -23,6 +25,7 @@ export default function PlayerTrackerPage() {
   const gameId = (params?.id as string) || 'peddie-blair-2025';
 
   const [searchQuery, setSearchQuery] = useState('');
+  const searchBox = useRef<HTMLInputElement>(null);
   const [selectedClass, setSelectedClass] = useState<string>('ALL');
   const [selectedPositionGroup, setSelectedPositionGroup] = useState<string>('ALL');
   const [selectedGradeTier, setSelectedGradeTier] = useState<string>('ALL');
@@ -175,6 +178,7 @@ export default function PlayerTrackerPage() {
           <div className="relative flex-1 min-w-[200px] max-w-sm">
             <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
+              ref={searchBox}
               type="text"
               placeholder="Search athlete, # jersey, position, class..."
               value={searchQuery}
@@ -183,7 +187,8 @@ export default function PlayerTrackerPage() {
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery('')}
+                onClick={() => { if (searchBox.current) { dissolve(searchBox.current); searchBox.current.focus(); } setSearchQuery(''); }}
+                aria-label="Clear search"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs"
               >
                 ×
@@ -516,7 +521,7 @@ export default function PlayerTrackerPage() {
       {/* Upgraded Interactive Scouting Dossier Modal with Film Analytics & 1-100 Breakdown */}
       {activePlayerModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in font-mono">
-          <div className="bg-slate-900 border border-white/15 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+          <div className="fx-flip bg-slate-900 border border-white/15 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
             {/* Modal Header */}
             <div className="p-6 bg-slate-950 border-b border-white/10 flex items-start justify-between gap-4">
               <div className="flex items-center gap-4">
@@ -545,6 +550,7 @@ export default function PlayerTrackerPage() {
 
               <button
                 onClick={() => setActivePlayerModal(null)}
+                aria-label="Close dossier"
                 className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all"
               >
                 <X className="w-5 h-5" />
@@ -587,13 +593,13 @@ export default function PlayerTrackerPage() {
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
               {modalTab === 'film' && (
-                <div className="space-y-6">
+                <div className="fx-build space-y-6">
                   {/* Performance Score Hero Gauge */}
                   <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-950 to-slate-900 border border-white/15 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xl">
                     <div className="flex items-center gap-4">
                       {/* Big Score Circle */}
                       <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 flex flex-col items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20 shrink-0">
-                        <span className="text-2xl leading-none">{activePlayerModal.filmAnalytics?.seasonGrade || 70}</span>
+                        <span className="text-2xl leading-none"><PopNumber value={activePlayerModal.filmAnalytics?.seasonGrade || 70} /></span>
                         <span className="text-[10px] tracking-wider uppercase font-bold">/ 100</span>
                       </div>
 

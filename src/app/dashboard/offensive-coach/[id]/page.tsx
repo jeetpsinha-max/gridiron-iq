@@ -7,6 +7,7 @@ import {
   Swords, Shield, Brain, Sparkles, Target,
   Users, Database, TrendingUp, Film, UserCheck, UserX, Cpu
 } from 'lucide-react';
+import { PopNumber } from '@/components/Motion';
 import { useSeason } from '@/context/SeasonContext';
 import { AntigravityTacticalHUD } from '@/components/AntigravityTacticalHUD';
 
@@ -571,9 +572,9 @@ SELECT
                   >
                     <div className="flex items-center gap-2">
                       {isAvailable ? (
-                        <UserCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <UserCheck className="fx-check w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       ) : (
-                        <UserX className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                        <UserX className="fx-check w-3.5 h-3.5 text-rose-400 shrink-0" />
                       )}
                       <span className="text-[11px] font-bold">{playerName}</span>
                     </div>
@@ -606,7 +607,7 @@ SELECT
             </div>
 
             {/* Play Selection Tabs */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div key={generatedPlayCalls.map((p) => p.name).join()} className="fx-build grid grid-cols-1 sm:grid-cols-3 gap-2">
               {generatedPlayCalls.map((play, idx) => (
                 <button
                   key={play.id}
@@ -628,7 +629,7 @@ SELECT
             </div>
 
             {/* Active Play Deep-Dive & Tactical Breakdown */}
-            <div className="bg-slate-950 border border-white/10 rounded-xl p-5 space-y-4">
+            <div key={activeGeneratedPlay.name} className="fx-build bg-slate-950 border border-white/10 rounded-xl p-5 space-y-4">
               {/* Play Title & Expected Projections */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
@@ -649,15 +650,15 @@ SELECT
                 <div className="flex items-center gap-2">
                   <div className="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-center">
                     <div className="text-[9px] text-emerald-400 font-bold">EXPECTED VALUE</div>
-                    <div className="text-sm font-bold text-emerald-300">{activeGeneratedPlay.xEPA}</div>
+                    <div className="text-sm font-bold text-emerald-300"><PopNumber value={activeGeneratedPlay.xEPA} /></div>
                   </div>
                   <div className="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-center">
                     <div className="text-[9px] text-amber-400 font-bold">SUCCESS RATE</div>
-                    <div className="text-sm font-bold text-amber-300">{activeGeneratedPlay.successRate}</div>
+                    <div className="text-sm font-bold text-amber-300"><PopNumber value={activeGeneratedPlay.successRate} /></div>
                   </div>
                   <div className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-center">
                     <div className="text-[9px] text-cyan-400 font-bold">EXPLOSIVE %</div>
-                    <div className="text-sm font-bold text-cyan-300">{activeGeneratedPlay.explosiveRate}</div>
+                    <div className="text-sm font-bold text-cyan-300"><PopNumber value={activeGeneratedPlay.explosiveRate} /></div>
                   </div>
                 </div>
               </div>

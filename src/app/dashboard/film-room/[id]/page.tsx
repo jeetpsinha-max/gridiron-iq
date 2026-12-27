@@ -1720,9 +1720,9 @@ function FilmRoomContent() {
       )}
 
       {/* Main Content Layout: Left Video/Field Stack + Right Sidebar */}
-      <div className="flex-1 flex overflow-hidden p-4 gap-4">
+      <div className="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden p-4 gap-4">
         {/* Left Video Player & Tactical Field Canvas (70% width) */}
-        <div className="flex-1 h-full min-w-0">
+        <div className="w-full h-[70vh] shrink-0 lg:shrink lg:flex-1 lg:h-full min-w-0">
           <VideoPlayer
             initialPlayId={initialPlayId}
             autoHighlight={autoHighlight}
@@ -1731,7 +1731,7 @@ function FilmRoomContent() {
         </div>
 
         {/* Right Sidebar: Play-by-Play Ledger & Coaching Notes (30% width) */}
-        <div className="w-96 flex flex-col h-full shrink-0 gap-3">
+        <div className="w-full h-[70vh] lg:w-96 lg:h-full flex flex-col shrink-0 gap-3">
           {/* Sidebar Tab Switcher */}
           <div className="flex rounded-lg bg-slate-900 border border-white/10 p-0.5 text-xs font-mono">
             <button

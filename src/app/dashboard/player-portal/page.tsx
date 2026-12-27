@@ -47,9 +47,9 @@ export default function PlayerPortalPage() {
   return (
     <div className="h-[calc(100vh-3.5rem)] flex flex-col bg-[#07070d] text-slate-100 overflow-hidden font-mono">
       {/* Top Header & Jersey Quick Selector */}
-      <div className="border-b border-white/10 bg-slate-950/80 px-6 py-3 shrink-0 flex items-center justify-between">
+      <div className="border-b border-white/10 bg-slate-950/80 px-4 md:px-6 py-3 shrink-0 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-slate-950 font-bold">
+          <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-slate-950 font-bold">
             <Users className="w-4 h-4" />
           </div>
           <div>
@@ -63,12 +63,12 @@ export default function PlayerPortalPage() {
         </div>
 
         {/* Jersey Selector Dropdown */}
-        <div className="flex items-center gap-2">
-          <span className="text-slate-400 text-xs font-bold">SELECT ATHLETE:</span>
+        <div className="flex items-center gap-2 min-w-0 max-w-full">
+          <span className="text-slate-400 text-xs font-bold whitespace-nowrap">SELECT ATHLETE:</span>
           <select
             value={selectedJersey}
             onChange={(e) => setSelectedJersey(parseInt(e.target.value, 10))}
-            className="px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-white text-xs font-bold focus:outline-none focus:border-cyan-400 cursor-pointer"
+            className="min-w-0 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-white text-xs font-bold focus:outline-none focus:border-cyan-400 cursor-pointer"
           >
             {roster.map(p => (
               <option key={p.id} value={p.jerseyNumber} className="bg-slate-900 text-white">
@@ -80,9 +80,9 @@ export default function PlayerPortalPage() {
       </div>
 
       {/* Main 2-Column Portal Workspace */}
-      <div className="flex-1 flex overflow-hidden p-6 gap-6">
+      <div className="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden p-4 md:p-6 gap-6">
         {/* Left Column: Player Identity Card & Execution Scorecard (35% width) */}
-        <div className="w-96 flex flex-col gap-4 shrink-0 overflow-y-auto pr-1">
+        <div className="w-full lg:w-96 flex flex-col gap-4 shrink-0 lg:overflow-y-auto lg:pr-1">
           {/* Athlete Profile Card */}
           <div className="bg-slate-900/90 border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
             <div className="flex items-start justify-between">
@@ -153,7 +153,7 @@ export default function PlayerPortalPage() {
         </div>
 
         {/* Right Column: Curated Film Feed & Assignment Grade Ledger (65% width) */}
-        <div className="flex-1 flex flex-col gap-4 overflow-hidden">
+        <div className="lg:flex-1 flex flex-col gap-4 lg:overflow-hidden">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
               <Film className="w-4 h-4 text-cyan-400" />
@@ -169,7 +169,7 @@ export default function PlayerPortalPage() {
           </div>
 
           {/* Assignment Log Feed */}
-          <div className="flex-1 overflow-y-auto space-y-3 pr-1">
+          <div className="lg:flex-1 lg:overflow-y-auto space-y-3 lg:pr-1">
             {assignmentLogs.map((log, idx) => {
               const matchingPlay = plays[idx % plays.length];
               return (
