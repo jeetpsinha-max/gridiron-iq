@@ -144,8 +144,8 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
         
         {/* Left: Logo + Nav */}
         <div className="flex items-center gap-4 2xl:gap-6 min-w-0 lg:flex-1">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/20"
+          <Link href="/" className="hidden min-[360px]:flex items-center gap-2.5 shrink-0">
+            <div className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/20"
               style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}>
               <Shield className="w-4 h-4 text-slate-950" />
             </div>
@@ -342,7 +342,7 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
 
           <NotificationBell />
 
-          <div className="w-8 h-8 rounded-full hidden sm:flex items-center justify-center bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-black text-xs shadow-md">
+          <div className="shrink-0 w-8 h-8 rounded-full hidden sm:flex items-center justify-center bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-black text-xs shadow-md">
             🦅
           </div>
 

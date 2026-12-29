@@ -242,7 +242,7 @@ function PlayerTrackingOverlay({
             className="absolute flex flex-col items-center justify-center -translate-x-1/2 -translate-y-1/2 transition-all duration-75 z-20"
             style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
           >
-            <div className="w-6 h-6 rounded-md bg-rose-600 text-white ring-1 ring-rose-400 flex items-center justify-center text-[9px] font-black font-mono shadow-md">
+            <div className="shrink-0 w-6 h-6 rounded-md bg-rose-600 text-white ring-1 ring-rose-400 flex items-center justify-center text-[9px] font-black font-mono shadow-md">
               {player.jerseyNumber}
             </div>
 
@@ -832,11 +832,11 @@ function VideoPlayer({
       {/* Video Viewport / Dual Split / Canvas Stack */}
       <div className="relative flex-1 bg-slate-900 overflow-hidden flex items-center justify-center">
         {/* VIEW MODE CONTAINER */}
-        <div className="absolute inset-0 flex">
+        <div className="absolute inset-0 flex flex-col sm:flex-row">
           {/* 1. ACTUAL VIDEO FILM / BROADCAST HIGHLIGHTS VIEW */}
           {(filmViewMode === 'VIDEO' || filmViewMode === 'SPLIT') && (
-            <div className={`relative h-full bg-slate-950 flex items-center justify-center overflow-hidden ${
-              filmViewMode === 'SPLIT' ? 'w-1/2 border-r border-white/20' : 'w-full'
+            <div className={`relative bg-slate-950 flex items-center justify-center overflow-hidden ${
+              filmViewMode === 'SPLIT' ? 'w-full h-1/2 border-b sm:w-1/2 sm:h-full sm:border-b-0 sm:border-r border-white/20' : 'w-full h-full'
             }`}>
               {/* Broadcast Highlight Simulator Canvas (Guaranteed 60fps interactive render) */}
               {activePlay && (
@@ -847,6 +847,7 @@ function VideoPlayer({
                   />
                   <BroadcastHud
                     play={activePlay as any}
+                    compact={filmViewMode === 'SPLIT'}
                     homeTeam="PEDDIE"
                     awayTeam={activeGame?.opponent?.toUpperCase() || 'OPPONENT'}
                     homeScore={activeGame?.homeScore ?? 28}
@@ -860,7 +861,7 @@ function VideoPlayer({
 
               {/* Live Playmaker Spotlight Overlay on Video */}
               {activePlay && (
-                <div className="absolute bottom-6 left-4 z-20 max-w-md p-3 rounded-xl bg-slate-950/90 border border-white/15 backdrop-blur-md shadow-2xl space-y-1.5 font-mono">
+                <div className={`absolute bottom-4 left-4 right-4 z-20 max-w-md p-3 [@media(max-height:600px)]:hidden ${filmViewMode === 'SPLIT' ? 'hidden xl:block' : ''} rounded-xl bg-slate-950/90 border border-white/15 backdrop-blur-md shadow-2xl space-y-1.5 font-mono`}>
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -887,7 +888,7 @@ function VideoPlayer({
                     )}
                   </div>
 
-                  <div className="text-[10px] text-slate-300 flex items-center gap-2 pt-1 border-t border-white/10">
+                  <div className="text-[10px] text-slate-300 flex flex-wrap items-center gap-x-2 pt-1 border-t border-white/10">
                     <span>Q{activePlay.quarter} · {activePlay.gameClock}</span>
                     <span>·</span>
                     <span className="text-cyan-300 font-bold">{activePlay.down}&{activePlay.distance}</span>
@@ -903,8 +904,8 @@ function VideoPlayer({
 
           {/* 2. TACTICAL ALL-22 (X's & O's) VIEW */}
           {(filmViewMode === 'TACTICAL' || filmViewMode === 'SPLIT') && (
-            <div className={`relative h-full bg-gradient-to-b from-[#0a2215] via-[#0d2e1c] to-[#0a2215] flex items-center justify-center overflow-hidden ${
-              filmViewMode === 'SPLIT' ? 'w-1/2' : 'w-full'
+            <div className={`relative bg-gradient-to-b from-[#0a2215] via-[#0d2e1c] to-[#0a2215] flex items-center justify-center overflow-hidden ${
+              filmViewMode === 'SPLIT' ? 'w-full h-1/2 sm:w-1/2 sm:h-full' : 'w-full h-full'
             }`}>
               <svg viewBox="0 0 1000 560" className="absolute inset-0 w-full h-full opacity-35 pointer-events-none">
                 <rect x="0" y="0" width="1000" height="560" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="3" />
@@ -965,10 +966,10 @@ function VideoPlayer({
         />
 
         {/* Top Situational Scoreboard & Game Status HUD */}
-        <div className="absolute top-3 left-4 right-4 flex items-center justify-between z-30 pointer-events-auto">
-          {/* Live Scoreboard Pill */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 border border-white/15 backdrop-blur-md shadow-xl">
-            <span className="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-wider font-mono">
+        <div className="absolute top-3 left-4 right-4 flex items-center justify-center gap-2 z-30 pointer-events-auto">
+          {/* Live Scoreboard Pill. The film view has its own scoreboard, so this one is for the All-22 view. */}
+          <div className={`${filmViewMode === 'TACTICAL' ? 'hidden xl:flex mr-auto min-w-0' : 'hidden'} whitespace-nowrap items-center gap-2 px-3 py-1.5 overflow-hidden rounded-xl bg-slate-950/85 border border-white/15 backdrop-blur-md shadow-xl`}>
+            <span className="hidden 2xl:inline px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-wider font-mono">
               HUDL FALCON-VISION
             </span>
             {activePlay ? (
@@ -991,51 +992,53 @@ function VideoPlayer({
           </div>
 
           {/* VIEW MODE TOGGLE SWITCH (🎥 Highlights vs 🏈 All-22 vs 🔀 Split) */}
-          <div className="flex items-center gap-1 bg-slate-950/90 border border-white/20 p-1 rounded-xl shadow-xl backdrop-blur-md font-mono text-xs">
+          <div className="flex shrink-0 items-center gap-1 bg-slate-950/90 border border-white/20 p-1 rounded-xl shadow-xl backdrop-blur-md font-mono text-xs">
             <button
               onClick={() => setFilmViewMode('VIDEO')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold whitespace-nowrap transition-all ${
                 filmViewMode === 'VIDEO'
                   ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="Watch Actual Game Video Highlights"
             >
-              <Video className="w-3.5 h-3.5" />
-              <span>🎥 Highlights Film</span>
+              <Video className="hidden sm:block w-3.5 h-3.5 shrink-0" />
+              <span>🎥 <span className="hidden sm:inline">Highlights </span>Film</span>
             </button>
 
             <button
               onClick={() => setFilmViewMode('TACTICAL')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold whitespace-nowrap transition-all ${
                 filmViewMode === 'TACTICAL'
                   ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="All-22 X's and O's Tactical Schematic"
             >
-              <Users className="w-3.5 h-3.5" />
-              <span>🏈 All-22 (X's & O's)</span>
+              <Users className="hidden sm:block w-3.5 h-3.5 shrink-0" />
+              <span>🏈 All-22<span className="hidden sm:inline"> (X's & O's)</span></span>
             </button>
 
             <button
               onClick={() => setFilmViewMode('SPLIT')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold whitespace-nowrap transition-all ${
                 filmViewMode === 'SPLIT'
                   ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="Split Screen: Side-by-Side Video & Schematic"
             >
-              <SplitSquareVertical className="w-3.5 h-3.5" />
-              <span>🔀 Split Screen</span>
+              <SplitSquareVertical className="hidden sm:block w-3.5 h-3.5 shrink-0" />
+              <span>🔀 Split<span className="hidden sm:inline"> Screen</span></span>
             </button>
           </div>
         </div>
 
         {/* Floating Tactical Layer Toggles */}
         {(filmViewMode === 'TACTICAL' || filmViewMode === 'SPLIT') && (
-          <div className="absolute top-14 left-4 flex flex-col gap-1.5 z-30 font-mono">
+          <div className={`absolute flex flex-row flex-wrap sm:flex-col sm:items-start gap-1.5 z-30 font-mono ${
+            filmViewMode === 'SPLIT' ? 'top-1/2 mt-2 left-4 right-4 sm:mt-0 sm:top-16 sm:left-1/2 sm:ml-4 sm:right-auto' : 'top-16 left-4 right-4 sm:right-auto'
+          }`}>
             <button
               onClick={() => setShowBall(!showBall)}
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold transition-all shadow-md backdrop-blur-md border ${
@@ -1123,9 +1126,9 @@ function VideoPlayer({
         </div>
 
         {/* Media Controls Toolbar */}
-        <div className="flex items-center justify-between font-mono text-xs">
+        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 font-mono text-xs whitespace-nowrap">
           {/* Left Play Controls */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             {/* Prev Play */}
             <button
               onClick={handlePrevPlay}
@@ -1722,7 +1725,7 @@ function FilmRoomContent() {
       {/* Main Content Layout: Left Video/Field Stack + Right Sidebar */}
       <div className="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden p-4 gap-4">
         {/* Left Video Player & Tactical Field Canvas (70% width) */}
-        <div className="w-full h-[70vh] shrink-0 lg:shrink lg:flex-1 lg:h-full min-w-0">
+        <div className="w-full h-[70vh] min-h-[460px] lg:min-h-0 shrink-0 lg:shrink lg:flex-1 lg:h-full min-w-0">
           <VideoPlayer
             initialPlayId={initialPlayId}
             autoHighlight={autoHighlight}

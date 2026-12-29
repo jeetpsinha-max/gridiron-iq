@@ -130,7 +130,7 @@ export default function HomePage() {
 
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+                  <div className="shrink-0 w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
                     <Zap className="w-4 h-4 animate-pulse" />
                   </div>
                   <div>
@@ -244,7 +244,7 @@ export default function HomePage() {
             className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center">
                 <Video className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-amber-300 transition-colors">
@@ -268,7 +268,7 @@ export default function HomePage() {
             className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
                 <Swords className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
@@ -292,7 +292,7 @@ export default function HomePage() {
             className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">
@@ -316,7 +316,7 @@ export default function HomePage() {
             className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
                 <Crosshair className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-rose-300 transition-colors">
@@ -340,7 +340,7 @@ export default function HomePage() {
             className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
                 <BarChart3 className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
@@ -364,7 +364,7 @@ export default function HomePage() {
             className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
                 <Target className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-purple-300 transition-colors">

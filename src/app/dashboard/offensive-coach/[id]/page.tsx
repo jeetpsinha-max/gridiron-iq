@@ -383,7 +383,7 @@ SELECT
       {/* Top Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-950/90 border border-white/10 p-5 rounded-2xl shadow-2xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20">
+          <div className="shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20">
             <Swords className="w-6 h-6" />
           </div>
           <div>
@@ -757,7 +757,7 @@ SELECT
 
               {/* QB Alignment (Freddy Melton #15) */}
               <div className="absolute top-[68%] left-[50%] -translate-x-1/2 flex flex-col items-center z-30">
-                <div className="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg ring-2 ring-amber-300">
+                <div className="shrink-0 w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg ring-2 ring-amber-300">
                   15
                 </div>
                 <span className="text-[9px] font-bold text-white bg-slate-950/80 px-1 rounded mt-0.5">Melton (QB)</span>
@@ -765,7 +765,7 @@ SELECT
 
               {/* RB Alignment (Jeremiah Davis #3) */}
               <div className="absolute top-[72%] left-[43%] -translate-x-1/2 flex flex-col items-center z-30">
-                <div className="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-md">
+                <div className="shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-md">
                   3
                 </div>
                 <span className="text-[9px] font-bold text-slate-300 bg-slate-950/80 px-1 rounded mt-0.5">Davis (RB)</span>

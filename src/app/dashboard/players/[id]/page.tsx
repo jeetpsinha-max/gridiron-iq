@@ -121,7 +121,7 @@ export default function PlayerTrackerPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+              <div className="shrink-0 w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
                 <Trophy className="w-4 h-4 text-slate-950 font-bold" />
               </div>
               <h1 className="text-base font-black tracking-tight text-white font-mono">
@@ -197,9 +197,9 @@ export default function PlayerTrackerPage() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap min-w-0 max-w-full">
             {/* Tier Filter */}
-            <div className="flex items-center rounded-lg bg-slate-900 border border-white/10 p-0.5 text-[11px]">
+            <div className="flex items-center max-w-full overflow-x-auto rounded-lg bg-slate-900 border border-white/10 p-0.5 text-[11px]">
               {[
                 { id: 'ALL', label: 'All Tiers' },
                 { id: 'ELITE', label: 'Elite (90+)' },
@@ -211,7 +211,7 @@ export default function PlayerTrackerPage() {
                 <button
                   key={t.id}
                   onClick={() => setSelectedGradeTier(t.id)}
-                  className={`px-2 py-1 rounded-md transition-all font-medium ${
+                  className={`px-2 py-1 rounded-md transition-all font-medium whitespace-nowrap ${
                     selectedGradeTier === t.id ? 'bg-amber-400 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -221,7 +221,7 @@ export default function PlayerTrackerPage() {
             </div>
 
             {/* Position Filter */}
-            <div className="flex items-center rounded-lg bg-slate-900 border border-white/10 p-0.5 text-[11px] overflow-x-auto">
+            <div className="flex items-center rounded-lg bg-slate-900 border border-white/10 p-0.5 text-[11px] max-w-full overflow-x-auto">
               {[
                 { id: 'ALL', label: 'All Pos' },
                 { id: 'OFFENSE', label: 'Offense' },
@@ -252,7 +252,7 @@ export default function PlayerTrackerPage() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-slate-900 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-amber-300 font-bold focus:outline-none"
+              className="min-w-0 max-w-[calc(100%-4.5rem)] truncate bg-slate-900 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-amber-300 font-bold focus:outline-none"
             >
               <option value="grade">Rank: 1-100 Score (High to Low)</option>
               <option value="snaps">Sort: Verified Film Snaps</option>

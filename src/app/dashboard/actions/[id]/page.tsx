@@ -54,7 +54,7 @@ function ActionCard({ item, onStatusChange }: {
       {/* Assignee + Status Controls */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold"
+          <div className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold"
             style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: 'white' }}>
             {item.assignedTo.jerseyNumber ?? item.assignedTo.name.charAt(0)}
           </div>
