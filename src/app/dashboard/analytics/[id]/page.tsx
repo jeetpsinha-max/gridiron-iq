@@ -6,8 +6,7 @@ import {
   BarChart3, TrendingUp, Target, Zap, Activity,
   ArrowUpRight, ArrowDownRight, Minus, Shield, Award,
   Sparkles, Layers, Flame, Calendar, Skull,
-  Swords, Cpu, Database, BarChart2, Copy, Check,
-  Grid, Compass
+  Swords, Cpu, Database, BarChart2, Copy,   Grid, Compass
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -24,6 +23,7 @@ import {
   computePersonnelSplits,
   computeMotionLift,
 } from '@/lib/epa-calculator';
+import { DoneIcon } from '@/components/Motion';
 import { useSeason } from '@/context/SeasonContext';
 
 // ---- Metric Card Component ----
@@ -332,13 +332,13 @@ export default function AnalyticsPage() {
   return (
     <div className="min-h-screen bg-[#07070d] text-slate-100 p-6 space-y-6">
       {/* Top Banner & Multi-Game / Season Selector */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-950/90 border border-white/10 p-5 rounded-2xl shadow-2xl">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-slate-950/90 border border-white/10 p-5 rounded-2xl shadow-2xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20">
+          <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20">
             <BarChart3 className="w-6 h-6" />
           </div>
           <div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <h1 className="text-xl font-black text-white font-mono tracking-tight">
                 PEDDIE FALCONS ADVANCED MACHINE LEARNING ANALYTICS
               </h1>
@@ -386,8 +386,8 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Game Selector */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs">
-            <Calendar className="w-3.5 h-3.5 text-amber-400" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs max-w-full">
+            <Calendar className="w-3.5 h-3.5 shrink-0 text-amber-400" />
             <select
               value={selectedDataset}
               onChange={(e) => {
@@ -396,7 +396,7 @@ export default function AnalyticsPage() {
                   router.push(`/dashboard/analytics/${e.target.value}`);
                 }
               }}
-              className="bg-transparent text-white focus:outline-none cursor-pointer text-xs font-bold"
+              className="min-w-0 max-w-full truncate bg-transparent text-white focus:outline-none cursor-pointer text-xs font-bold"
             >
               <option value="all-season" className="bg-slate-900 text-amber-300">
                 ⭐ FULL {seasonMetadata.yearSpan} SEASON ({allPlays.length} Plays)
@@ -1211,7 +1211,7 @@ export default function AnalyticsPage() {
               onClick={() => handleCopySql(`-- BigQuery AI Telemetry Model Query\nSELECT * FROM AI.KEY_DRIVERS(TABLE \`gridiron_iq.peddie_telemetry_2025\`, 'epa_gained');`)}
               className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow-md"
             >
-              {copiedSql ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <DoneIcon done={copiedSql} icon={Copy} />
               <span>{copiedSql ? 'Copied SQL' : 'Copy Query'}</span>
             </button>
           </div>

@@ -22,6 +22,7 @@ function ActionCard({ item, onStatusChange }: {
       {/* Header */}
       <div className="flex items-start justify-between mb-2">
         <h4 className="text-sm font-semibold flex-1 mr-2" style={{ color: 'var(--text-primary)' }}>
+          {item.status === 'RESOLVED' && <CheckCircle2 className="fx-check inline w-3.5 h-3.5 mr-1.5 -mt-0.5" style={{ color: 'var(--accent-emerald)' }} aria-hidden="true" />}
           {item.title}
         </h4>
         <span className={`badge text-[10px] shrink-0 ${getPriorityColor(item.priority)}`}>
@@ -53,7 +54,7 @@ function ActionCard({ item, onStatusChange }: {
       {/* Assignee + Status Controls */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold"
+          <div className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold"
             style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: 'white' }}>
             {item.assignedTo.jerseyNumber ?? item.assignedTo.name.charAt(0)}
           </div>
@@ -159,7 +160,7 @@ export default function ActionsPage() {
   return (
     <div className="h-[calc(100vh-56px)] overflow-hidden flex flex-col" style={{ background: 'var(--bg-primary)' }}>
       {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--border-primary)' }}>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-6 py-4 border-b" style={{ borderColor: 'var(--border-primary)' }}>
         <div>
           <h1 className="text-xl font-bold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
             <ListChecks className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
@@ -170,7 +171,7 @@ export default function ActionsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Filter className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
           {(['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'] as const).map(p => (
             <button key={p}
@@ -187,7 +188,7 @@ export default function ActionsPage() {
       </div>
 
       {/* Kanban Board */}
-      <div className="flex-1 grid grid-cols-3 gap-4 p-6 overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 md:p-6 overflow-y-auto md:overflow-hidden">
         <KanbanColumn
           title="To Do"
           icon={Clock}

@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Shield, Film, BarChart3, ListChecks, FileText,
-  Bell, ChevronDown, Home, Menu, X,
-  User, Users, Zap, Swords,
+  Bell, ChevronDown, Home,   User, Users, Zap, Swords,
   Calendar, Sparkles, History, Layers, Crosshair
 } from 'lucide-react';
 import { usePeddieSACStore } from '@/lib/store';
+import { MenuIcon } from '@/components/Motion';
+import { flood } from '@/lib/motion';
 import { SeasonProvider, useSeason } from '@/context/SeasonContext';
 import { SeasonId } from '@/types/football';
 
@@ -53,7 +54,7 @@ function NotificationBell() {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 z-50 rounded-xl border shadow-2xl overflow-hidden font-mono"
+          <div className="fx-menu absolute right-0 top-full mt-2 w-80 sm:w-96 z-50 rounded-xl border shadow-2xl overflow-hidden font-mono"
             style={{ borderColor: 'var(--border-primary)', background: 'var(--bg-secondary)' }}>
             <div className="flex items-center justify-between p-3.5 border-b"
               style={{ borderColor: 'var(--border-primary)' }}>
@@ -113,9 +114,13 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
     { href: `/dashboard/reports/${gameId}`, label: 'Reports', icon: FileText, active: pathname.includes('reports') },
   ];
 
-  const handleSelectSeason = (newSeason: SeasonId) => {
-    setSeason(newSeason);
+  // The season's own colour covers the screen while its numbers change.
+  const handleSelectSeason = (newSeason: SeasonId, from: HTMLElement) => {
     setSeasonDropdownOpen(false);
+    if (newSeason === currentSeason) return;
+    const type = availableSeasons.find((s) => s.id === newSeason)?.type;
+    const r = from.getBoundingClientRect();
+    flood(r.left + r.width / 2, r.top + r.height / 2, type === 'CURRENT' ? '#f59e0b' : type === 'PROJECTED' ? '#9333ea' : '#334155', () => setSeason(newSeason));
   };
 
   const handleSelectGame = (targetGameId: string) => {
@@ -138,13 +143,13 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
         style={{ borderColor: 'var(--border-primary)', background: 'rgba(10, 10, 15, 0.92)', backdropFilter: 'blur(16px)' }}>
         
         {/* Left: Logo + Nav */}
-        <div className="flex items-center gap-4 lg:gap-6">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/20"
+        <div className="flex items-center gap-4 2xl:gap-6 min-w-0 lg:flex-1">
+          <Link href="/" className="hidden min-[360px]:flex items-center gap-2.5 shrink-0">
+            <div className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/20"
               style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)' }}>
               <Shield className="w-4 h-4 text-slate-950" />
             </div>
-            <div className="hidden sm:block">
+            <div className="hidden sm:block lg:hidden 2xl:block">
               <span className="font-bold text-xs lg:text-sm text-white font-mono tracking-tight block leading-tight">
                 Peddie Football SAC
               </span>
@@ -155,18 +160,18 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
           </Link>
 
           {/* Desktop Nav Tabs */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 2xl:gap-1 min-w-0 overflow-x-auto [scrollbar-width:none]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs whitespace-nowrap font-bold transition-all ${
                   link.active
                     ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-sm'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <link.icon className="w-3.5 h-3.5" />
+                <link.icon className="hidden 2xl:block w-3.5 h-3.5" />
                 {link.label}
               </Link>
             ))}
@@ -174,7 +179,7 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Right: Season Selector + Game Switcher + Telemetry Badge */}
-        <div className="flex items-center gap-2 lg:gap-3">
+        <div className="flex items-center gap-1 sm:gap-2 2xl:gap-3 shrink-0 ml-2">
           {/* Live Season Telemetry Ticker (Hidden on small screens) */}
           <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px]">
             <span className="flex items-center gap-1 text-amber-400 font-bold">
@@ -210,7 +215,7 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
               ) : (
                 <History className="w-3.5 h-3.5 text-slate-400" />
               )}
-              <span className="font-mono">{seasonMetadata.shortLabel}</span>
+              <span className="font-mono whitespace-nowrap">{seasonMetadata.shortLabel}</span>
               <ChevronDown className="w-3 h-3 opacity-70" />
             </button>
 
@@ -218,7 +223,7 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
             {seasonDropdownOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setSeasonDropdownOpen(false)} />
-                <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 z-50 bg-slate-950 border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl divide-y divide-white/10 font-mono">
+                <div className="fx-menu fx-menu-left absolute left-0 top-full mt-2 w-72 max-w-[calc(100vw-5rem)] sm:w-80 z-50 bg-slate-950 border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl divide-y divide-white/10 font-mono">
                   <div className="p-2.5 bg-slate-900/80 flex items-center justify-between text-[10px] uppercase font-bold text-slate-400 tracking-wider">
                     <span>Select Season Dataset</span>
                     <span className="text-amber-400">3 Seasons Available</span>
@@ -227,7 +232,7 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
                     {availableSeasons.map((season) => (
                       <button
                         key={season.id}
-                        onClick={() => handleSelectSeason(season.id)}
+                        onClick={(e) => handleSelectSeason(season.id, e.currentTarget)}
                         className={`w-full text-left p-2.5 rounded-lg transition-all flex items-start gap-2.5 ${
                           season.id === currentSeason
                             ? 'bg-amber-400/15 border border-amber-400/40 text-white'
@@ -281,10 +286,10 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
                 setGameDropdownOpen(!gameDropdownOpen);
                 setSeasonDropdownOpen(false);
               }}
-              className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 border border-white/15 hover:border-amber-400/40 text-xs text-white font-bold transition-all shadow-md backdrop-blur-md"
+              className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-xl bg-slate-900 border border-white/15 hover:border-amber-400/40 text-xs text-white font-bold transition-all shadow-md backdrop-blur-md"
             >
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="max-w-[110px] sm:max-w-[170px] truncate text-slate-200">
+              <span className="max-w-[44px] min-[380px]:max-w-[88px] sm:max-w-[110px] 2xl:max-w-[170px] truncate text-slate-200">
                 {currentSeasonActiveGame?.title || 'Select Game'}
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
@@ -294,7 +299,7 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
             {gameDropdownOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setGameDropdownOpen(false)} />
-                <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 z-50 bg-slate-950 border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl">
+                <div className="fx-menu absolute right-0 top-full mt-2 w-72 sm:w-80 z-50 bg-slate-950 border border-white/15 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl">
                   <div className="p-2.5 border-b border-white/10 text-[10px] uppercase font-bold text-slate-400 tracking-wider flex items-center justify-between">
                     <span>{seasonMetadata.yearSpan} Schedule</span>
                     <span className="text-amber-300">{games.length} Games</span>
@@ -337,23 +342,25 @@ function DashboardHeaderContent({ children }: { children: React.ReactNode }) {
 
           <NotificationBell />
 
-          <div className="w-8 h-8 rounded-full flex items-center justify-center bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-black text-xs shadow-md">
+          <div className="shrink-0 w-8 h-8 rounded-full hidden sm:flex items-center justify-center bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-black text-xs shadow-md">
             🦅
           </div>
 
           {/* Mobile menu toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <MenuIcon open={mobileMenuOpen} />
           </button>
         </div>
       </header>
 
       {/* Mobile Nav Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b p-3 flex flex-col gap-1 font-mono"
+        <div className="fx-menu lg:hidden border-b p-3 flex flex-col gap-1 font-mono"
           style={{ borderColor: 'var(--border-primary)', background: 'var(--bg-secondary)' }}>
           {navLinks.map((link) => (
             <Link

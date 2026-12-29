@@ -7,6 +7,7 @@ import {
   Shield, Play, Swords, Sparkles, Users, BarChart3,
   Crosshair, Video, ArrowRight, Zap, Target
 } from 'lucide-react';
+import { PopNumber, RevealText, Tilt } from '@/components/Motion';
 
 export default function HomePage() {
   const router = useRouter();
@@ -32,26 +33,26 @@ export default function HomePage() {
 
       {/* Top Stadium Header */}
       <header className="relative z-30 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950">
               <Shield className="w-5 h-5 font-black" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-black font-mono tracking-tight text-white text-base">GRIDIRON·IQ</span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-[10px] font-bold text-amber-300 font-mono">
+                <span className="hidden sm:inline px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-[10px] font-bold text-amber-300 font-mono">
                   PEDDIE FALCONS
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-mono -mt-0.5">The Peddie School · MAPL Varsity Football Intelligence</p>
+              <p className="hidden sm:block text-[11px] text-slate-400 font-mono -mt-0.5">The Peddie School · MAPL Varsity Football Intelligence</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 font-mono text-xs">
             <Link
               href="/dashboard"
-              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold transition-all"
+              className="hidden sm:block px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold transition-all"
             >
               Command Center
             </Link>
@@ -60,7 +61,7 @@ export default function HomePage() {
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black shadow-lg shadow-amber-500/20 transition-all flex items-center gap-1.5"
             >
               <Swords className="w-3.5 h-3.5" />
-              <span>Launch AI Coordinator</span>
+              <span className="whitespace-nowrap">Launch AI<span className="hidden sm:inline"> Coordinator</span></span>
             </Link>
           </div>
         </div>
@@ -77,8 +78,8 @@ export default function HomePage() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
-              Stadium-Grade AI <br />
-              <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+              <RevealText text="Stadium-Grade AI" /> <br />
+              <span className="fx-word bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 bg-clip-text text-transparent" style={{ animationDelay: '140ms' }}>
                 Football Tactical Platform
               </span>
             </h1>
@@ -129,7 +130,7 @@ export default function HomePage() {
 
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+                  <div className="shrink-0 w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
                     <Zap className="w-4 h-4 animate-pulse" />
                   </div>
                   <div>
@@ -140,7 +141,7 @@ export default function HomePage() {
                 <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${
                   epaResult >= 0 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
                 }`}>
-                  {epaResult >= 0 ? `+${epaResult}` : epaResult} EPA
+                  <PopNumber value={epaResult >= 0 ? `+${epaResult}` : epaResult} /> EPA
                 </span>
               </div>
 
@@ -180,7 +181,7 @@ export default function HomePage() {
                       onChange={(e) => setCalcYardline(Number(e.target.value))}
                       className="w-full accent-amber-400"
                     />
-                    <span className="font-bold text-amber-300 bg-slate-950 px-2 py-1 rounded border border-slate-800 min-w-[55px] text-center text-[11px]">
+                    <span className="font-bold text-amber-300 bg-slate-950 px-2 py-1 rounded border border-slate-800 min-w-[55px] whitespace-nowrap text-center text-[11px]">
                       {calcYardline > 50 ? `Opp ${100 - calcYardline}` : `Own ${calcYardline}`}
                     </span>
                   </div>
@@ -202,11 +203,11 @@ export default function HomePage() {
                 <div className="pt-2 border-t border-white/10 bg-slate-950/60 p-3 rounded-xl border border-white/5 space-y-1">
                   <div className="flex justify-between text-[11px]">
                     <span className="text-slate-400">Pre-Snap EP:</span>
-                    <span className="text-slate-200 font-bold">{epBefore} pts</span>
+                    <span className="text-slate-200 font-bold"><PopNumber value={epBefore} /> pts</span>
                   </div>
                   <div className="flex justify-between text-[11px]">
                     <span className="text-slate-400">Post-Snap EP:</span>
-                    <span className="text-slate-200 font-bold">{epAfter} pts</span>
+                    <span className="text-slate-200 font-bold"><PopNumber value={epAfter} /> pts</span>
                   </div>
                   <div className="flex justify-between text-[11px]">
                     <span className="text-slate-400">First Down Converted:</span>
@@ -237,12 +238,13 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-mono">
           {/* Card 1: All-22 Film Room */}
+          <Tilt>
           <div
             onClick={() => router.push('/dashboard/film-room/peddie-blair-2025')}
-            className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
+            className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center">
                 <Video className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-amber-300 transition-colors">
@@ -257,14 +259,16 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
+          </Tilt>
 
           {/* Card 2: AI Offensive Coordinator */}
+          <Tilt>
           <div
             onClick={() => router.push('/dashboard/offensive-coach/peddie-blair-2025')}
-            className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
+            className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
                 <Swords className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
@@ -279,14 +283,16 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
+          </Tilt>
 
           {/* Card 3: Roster & Dossiers */}
+          <Tilt>
           <div
             onClick={() => router.push('/dashboard/players/peddie-blair-2025')}
-            className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
+            className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">
@@ -301,14 +307,16 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
+          </Tilt>
 
           {/* Card 4: Sideline Call Sheet */}
+          <Tilt>
           <div
             onClick={() => router.push('/dashboard/call-sheet')}
-            className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
+            className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
                 <Crosshair className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-rose-300 transition-colors">
@@ -323,14 +331,16 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
+          </Tilt>
 
           {/* Card 5: Defense ML Analytics */}
+          <Tilt>
           <div
             onClick={() => router.push('/dashboard/analytics/peddie-blair-2025')}
-            className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
+            className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
                 <BarChart3 className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
@@ -345,14 +355,16 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
+          </Tilt>
 
           {/* Card 6: Player Portal */}
+          <Tilt>
           <div
             onClick={() => router.push('/dashboard/player-portal')}
-            className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
+            className="p-6 h-full rounded-2xl bg-slate-900/60 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group shadow-xl flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
                 <Target className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
@@ -367,6 +379,7 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
+          </Tilt>
         </div>
       </section>
 

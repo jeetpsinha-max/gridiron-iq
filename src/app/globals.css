@@ -46,10 +46,13 @@
   --radius-xl: 20px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* In a layer, so Tailwind's own p-* and m-* classes win over it. Outside one, it erased them all. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
@@ -392,4 +395,62 @@ body {
 /* ---- Mono font for code/numbers ---- */
 .font-mono {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ---- Motion ----
+   Only transform, opacity and background-position move, so phones stay smooth. */
+@keyframes fx-word { from { opacity: 0; transform: translateY(0.45em); } }
+@keyframes fx-digit { from { opacity: 0; transform: translateY(-0.5em); } }
+@keyframes fx-build { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fx-menu { from { opacity: 0; transform: scale(0.92); } }
+@keyframes fx-flip { from { opacity: 0; transform: perspective(1200px) rotateY(-80deg); } }
+@keyframes fx-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes fx-light { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes fx-check { from { transform: scale(0.6); opacity: 0; } }
+
+.fx-word { display: inline-block; animation: fx-word 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fx-digit { display: inline-block; white-space: pre; animation: fx-digit 200ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fx-build > * { animation: fx-build 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fx-build > *:nth-child(2) { animation-delay: 90ms; }
+.fx-build > *:nth-child(3) { animation-delay: 180ms; }
+.fx-build > *:nth-child(n + 4) { animation-delay: 270ms; }
+.fx-menu { transform-origin: top right; animation: fx-menu 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.fx-menu-left { transform-origin: top left; }
+.fx-flip { will-change: transform; animation: fx-flip 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.fx-shake { animation: fx-shake 300ms ease-out; }
+.fx-check { animation: fx-check 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.fx-icons { position: relative; display: inline-block; flex-shrink: 0; }
+.fx-icons > svg { position: absolute; inset: 0; opacity: 0; transform: rotate(-45deg) scale(0.6); transition: opacity 150ms ease-out, transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.fx-icons > svg[data-on="true"] { opacity: 1; transform: none; }
+.fx-shimmer {
+  color: transparent;
+  background: linear-gradient(100deg, #818cf8 35%, #fff 50%, #818cf8 65%) 100% 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: fx-light 1.8s linear infinite;
+}
+.fx-organic {
+  border-radius: 8px;
+  background: linear-gradient(105deg, rgba(148, 163, 184, 0.1) 30%, rgba(129, 140, 248, 0.24) 48%, rgba(148, 163, 184, 0.1) 70%) 100% 0 / 200% 100%;
+  animation: fx-light 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .fx-shimmer { color: #a5b4fc; background: none; }
+}
+
+/* An iPhone zooms the whole page in when a text box smaller than 16px is tapped. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }

@@ -7,6 +7,7 @@ import {
   ChevronRight, CheckCircle2, Target, Zap,
   MessageSquare, ListChecks, Shield, Crosshair
 } from 'lucide-react';
+import { DoneIcon } from '@/components/Motion';
 import { usePeddieSACStore } from '@/lib/store';
 import { MOCK_BOX_SCORE } from '@/lib/mock-game-data';
 import { aggregateEPA } from '@/lib/epa-calculator';
@@ -18,6 +19,7 @@ export default function ReportsPage() {
   const gameId = params.id as string;
   const { setActiveGame, activeGame, actionItems } = usePeddieSACStore();
   const [exporting, setExporting] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
 
   useEffect(() => {
     setActiveGame(gameId);
@@ -34,6 +36,7 @@ export default function ReportsPage() {
 
   const handleExport = async (type: string) => {
     setExporting(type);
+    setSaved(null);
     // Simulate export delay
     await new Promise(r => setTimeout(r, 1500));
 
@@ -71,6 +74,7 @@ export default function ReportsPage() {
     }
 
     setExporting(null);
+    if (type !== 'pdf') setSaved(type);
   };
 
   if (!activeGame) {
@@ -108,7 +112,7 @@ export default function ReportsPage() {
           <div className="glass-card p-5 group hover:border-[var(--border-hover)] transition-all cursor-pointer"
             onClick={() => handleExport('pdf')}>
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center"
+              <div className="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center"
                 style={{ background: 'rgba(239, 68, 68, 0.1)' }}>
                 <FileText className="w-5 h-5 text-red-400" />
               </div>
@@ -137,7 +141,7 @@ export default function ReportsPage() {
           <div className="glass-card p-5 group hover:border-[var(--border-hover)] transition-all cursor-pointer"
             onClick={() => handleExport('csv')}>
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center"
+              <div className="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center"
                 style={{ background: 'rgba(16, 185, 129, 0.1)' }}>
                 <FileSpreadsheet className="w-5 h-5" style={{ color: 'var(--accent-emerald)' }} />
               </div>
@@ -154,8 +158,8 @@ export default function ReportsPage() {
                 <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
-                  <Download className="w-3.5 h-3.5" />
-                  Download CSV
+                  <DoneIcon done={saved === 'csv'} icon={Download} />
+                  {saved === 'csv' ? 'Saved' : 'Download CSV'}
                   <ChevronRight className="w-3 h-3" />
                 </>
               )}
@@ -166,7 +170,7 @@ export default function ReportsPage() {
           <div className="glass-card p-5 group hover:border-[var(--border-hover)] transition-all cursor-pointer"
             onClick={() => handleExport('actions-csv')}>
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center"
+              <div className="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center"
                 style={{ background: 'rgba(245, 158, 11, 0.1)' }}>
                 <ListChecks className="w-5 h-5" style={{ color: 'var(--accent-amber)' }} />
               </div>
@@ -183,8 +187,8 @@ export default function ReportsPage() {
                 <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
-                  <Download className="w-3.5 h-3.5" />
-                  Download CSV
+                  <DoneIcon done={saved === 'actions-csv'} icon={Download} />
+                  {saved === 'actions-csv' ? 'Saved' : 'Download CSV'}
                   <ChevronRight className="w-3 h-3" />
                 </>
               )}
@@ -273,7 +277,7 @@ export default function ReportsPage() {
             <div className="mb-6 p-4 rounded-xl border border-amber-400/30 bg-amber-950/20 shadow-xl space-y-4">
               <div className="flex items-center justify-between border-b border-amber-400/20 pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-md bg-amber-400 text-slate-950 flex items-center justify-center font-bold">
+                  <div className="shrink-0 w-6 h-6 rounded-md bg-amber-400 text-slate-950 flex items-center justify-center font-bold">
                     <Crosshair className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-sm font-bold text-white">
